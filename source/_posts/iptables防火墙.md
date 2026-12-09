@@ -9,6 +9,8 @@ tags:
 
 iptables是运行在用户空间的应用软件，通过控制Linux内核netfilter模块，来管理网络数据包的处理和转发。
 
+<!-- more -->
+
 ## Netfilter钩子函数和报文流向
 
 > 真正实现防火墙功能的是netfilter，它是Linux内核中实现包过滤的内部结构。而iptables本质上是操作的netfilter实现的功能。
@@ -303,7 +305,6 @@ ping 172.16.10.1 -c 5 -s 6666
 # ICMP报文结构:IP头部 20Bytes + ICMP头部 8Bytes + 数据部分Data
 # 所以ping发送6666Byte的数据，iptables中就需要指定6666+20+8
 iptables -A INPUT -p icmp -m icmp --icmp-type 8 -m length --length 6694 -m recent --name sshKeyList --set -j ACCEPT
-
 # 可以通过cat /proc/net/xt_recent/sshKeyList中查看敲门成功的IP
 iptables -A INPUT -p tcp --dport 22 -m recent --name sshKeyList --rcheck --seconds 30 --hitcount 1 -j ACCEPT
 iptables -A INPUT -p tcp --dport 22 -m recent --name sshKeyList --rcheck --seconds 30 --hitcount 10 -j DROP
