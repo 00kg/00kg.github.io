@@ -55,6 +55,9 @@ jobs:
         run: npm install
       - name: Build
         run: npm run build
+      - name: Patch public files(Google SEO)
+        run: |
+          echo "google-site-verification: googlec075282e8af9ba58.html" > ./public/googlec075282e8af9ba58.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
