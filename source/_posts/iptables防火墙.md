@@ -205,9 +205,9 @@ iptables -t filter -I INPUT -m iprange --src-range 172.16.10.1-172.16.10.100 -j 
 - `--connlimit-above num`:匹配连接数达到num
 
 ```bash
-iptables -A INPUT -s 172.16.10.1 -p tcp --dport 80 -m connlimt --connlimt-above 5 -j DROP
+iptables -A INPUT -s 172.16.10.1 -p tcp --dport 80 -m connlimit --connlimit-above 5 -j DROP
 # 同
-iptables -A INPUT -s 172.16.10.1 -p tcp --dport 80 -m connlimt !--connlimt-above 5 -j ACCEPT
+iptables -A INPUT -s 172.16.10.1 -p tcp --dport 80 -m connlimit ! --connlimit-above 5 -j ACCEPT
 ```
 
 ###### -m limit
