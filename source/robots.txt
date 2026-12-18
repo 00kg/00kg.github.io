@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://00kg.github.io/sitemap.xml

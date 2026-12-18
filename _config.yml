@@ -120,3 +120,4 @@ hide_posts:
 
 sitemap:
   path: sitemap.xml
+  tags: true
